@@ -1,0 +1,6 @@
+{
+  "name": "Classic Beauty Salon",
+  "description": "Luxury Ladies Beauty Salon & Bridal Studio in Latifabad, Hyderabad. Experience premium bridal makeup, skincare, and hair styling services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

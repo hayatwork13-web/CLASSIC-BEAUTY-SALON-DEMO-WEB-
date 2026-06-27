@@ -1,0 +1,315 @@
+/* 
+ * Classic Beauty Salon - Premium Luxury Stylesheet
+ * Timeless Luxury & Classic Bridal Elegance
+ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* CSS Variables */
+:root {
+  --primary-bg: #FFFDFD;
+  --secondary-bg: #FDF2F5;
+  --accent-rose: #C85C87;
+  --rose-gold: #D4A373;
+  --highlight-pink: #F7DDE8;
+  --card-bg: #FFFFFF;
+  --text-dark: #2E2E2E;
+  --text-muted: #6F6F6F;
+  --border-pink: #F0D9E3;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Reset and Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--primary-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--primary-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-rose);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-gold);
+}
+
+/* Base Typography Styling */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Luxury Utilities */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-rose) 0%, var(--rose-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #E6C594 0%, #D4A373 50%, #B88756 100%);
+}
+
+.rose-gradient {
+  background: linear-gradient(135deg, #E87A90 0%, #C85C87 100%);
+}
+
+.bg-glass {
+  background: rgba(255, 253, 253, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Border ornaments and frames */
+.bridal-frame {
+  position: relative;
+  border: 1px solid var(--border-pink);
+  padding: 1rem;
+}
+
+.bridal-frame::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border: 1px solid var(--rose-gold);
+  pointer-events: none;
+  opacity: 0.5;
+  transition: all 0.4s ease;
+}
+
+.bridal-frame:hover::after {
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.3; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes shine {
+  100% { left: 125%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Shiny Hover Effect for Cards */
+.shiny-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shiny-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 100%);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.shiny-hover:hover::before {
+  animation: shine 0.75s ease-in-out;
+}
+
+/* Scroll Reveal classes */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky WhatsApp Floating Button */
+.whatsapp-floating {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whatsapp-ring {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: #25D366;
+  border-radius: 50%;
+  animation: pulse-ring 2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.whatsapp-btn {
+  width: 55px;
+  height: 55px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.55);
+}
+
+/* Call Now Floating Button for Mobile */
+.call-floating {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-btn {
+  width: 55px;
+  height: 55px;
+  background: var(--accent-rose);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(200, 92, 135, 0.3);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.call-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(200, 92, 135, 0.55);
+}
+
+@media (min-width: 768px) {
+  .call-floating {
+    display: none; /* Hide floating call button on desktop since they can click the header button or use the form */
+  }
+}
+
+/* Navigation Line Drawing Animation */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--accent-rose);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* Service Menu Tab Animation */
+.tab-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn.active {
+  background-color: var(--accent-rose);
+  color: white;
+  border-color: var(--accent-rose);
+  box-shadow: 0 4px 15px rgba(200, 92, 135, 0.2);
+}
+
+/* Service menu rows */
+.service-item-row {
+  border-bottom: 1px dashed var(--border-pink);
+  transition: all 0.3s ease;
+}
+
+.service-item-row:hover {
+  border-bottom-color: var(--rose-gold);
+  padding-left: 8px;
+}
+
+/* Custom testimonial slider dots */
+.dot {
+  transition: all 0.3s ease;
+}
+.dot.active {
+  width: 24px;
+  background-color: var(--accent-rose);
+}
+
+/* Map frame luxury overlay */
+.map-container {
+  position: relative;
+  border: 1px solid var(--border-pink);
+  box-shadow: 0 10px 30px rgba(200, 92, 135, 0.05);
+}
+
+.map-container::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid var(--rose-gold);
+  pointer-events: none;
+  opacity: 0.3;
+}
